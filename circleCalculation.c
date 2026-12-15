@@ -7,6 +7,10 @@
 //THE FORMULE FOR CALCULATING THE SURFACE AREA OF CIRCLE IS: 4 * PI * RADIOUS x RADIUS;
 //THE FORMULA FOR CALCULATING THE VOLUME OF A CIRCLE IS: (4.0 / 3.0) x PI x R x R x R;
 
+/*
+    For calculating the Area, Surface Area, Volume of a Two dimentional circle are as follows acoording to the C language practice.
+*/
+
 
 int main(){
     double area = 0.0;
