@@ -4,7 +4,7 @@
 
 int main(){
     float x = -3.14;
-    int x = -3;
+    int w = -3;
     float y = 4;
     float z = 45;
 
@@ -16,15 +16,16 @@ int main(){
     x = sin(x);
     x = cos(x);
     x = tan(x);
-    x = abs(x);
+    w = abs(w);
     y = log(y);
     z = sin(z);
 
 
 
-    printf("%d\n", x);
+    printf("%f\n", x);
     printf("%f\n", y);
     printf("%f\n", z);
+    printf("%d\n", w);
 
     return 0;
 }
