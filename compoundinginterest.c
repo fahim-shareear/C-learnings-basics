@@ -52,7 +52,7 @@ int main(){
     printf("The loan tenure is                        : %d Years\n", year);
     printf("The frequency of compounding              : %d Times\n", frequency);
     printf("-----------------------------------------------------------------------\n");
-    printf("The return amount(Principal + Interest)   : %c%.2lf\n", currency, total);
+    printf("The return amount after %d years is        : %c%.2lf\n", year, currency, total);
     printf("\n---------- Closing ----------\n");
 
 
