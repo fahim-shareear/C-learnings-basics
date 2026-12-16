@@ -13,7 +13,7 @@ int main(){
     double total = 0.0;
 
 
-    printf("---- Compounding Interest Calculator ---- \n");
+    printf("\n---- Compounding Interest Calculator ---- \n");
 
     printf("Enter the principal amount (P): ");
     if(scanf("%lf", &principal) != 1 || principal <= 0){
@@ -45,7 +45,8 @@ int main(){
     }
 
     rate = rateOfInterest / 100;
-    total = principal * pow(1 + rate / frequency, year * frequency);
+    total = round(principal * pow(1 + rate / frequency, year * frequency));
+    // total = principal * pow(1 + rate / frequency, year * frequency);
 
     printf("\nThe principal amount                      : %c%.2lf\n", currency, principal);
     printf("The rate of interest is                   : %.2lf%%\n", rateOfInterest);
