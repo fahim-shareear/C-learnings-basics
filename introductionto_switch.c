@@ -1,23 +1,29 @@
 #include <stdio.h>
+#include <ctype.h>
 
-int main(){
-    //SWITCH = An alternative to using any if-else statements.
-    //          more effecient with fixed integers values:
+// SWITCH = An alternative to using any if-else statements.
+//          More efficient with fixed integral values (int, char, enum).
 
-    /*
-        If we use the switch we will not have write if/else everytime and rather we can use "case" to write the conditions. also we need to add break's after each case completion if not then the statement will continue, we use break to cut off the other process so that if the condition is meet other logics will not pile up and execute.
-        Thus making it easy to write conditional statements.
+/*
+    If we use switch we don't have to write if/else every time; we can use "case"
+    to write the conditions instead. We need to add a break after each case,
+    otherwise execution "falls through" into the next case. break cuts off the
+    other cases so that once a condition is met, the rest don't execute.
 
-        But switch works far better with int numbers or data than any other data. So it has it's use cases.
+    Switch only works with integral types (int, char, enum). It does NOT work
+    with strings or floating-point values.
+*/
 
-        Switch can work with letter too:
-    */
-
+void dayByNumber(void) {
     int dayOfWeek = 0;
-    printf("Please Enter a day of week number: ");
-    scanf("%d", &dayOfWeek);
 
-    switch(dayOfWeek){
+    printf("Please enter a day of week number (1 - 7): ");
+    if (scanf("%d", &dayOfWeek) != 1) {
+        printf("\nThat's not a number!\n");
+        return;
+    }
+
+    switch (dayOfWeek) {
         case 1:
             printf("\nIt is Monday\n");
             break;
@@ -41,19 +47,17 @@ int main(){
             break;
         default:
             printf("\nPlease only enter a number from: (1 - 7)\n");
-    };
+    }
+}
 
-
-    return 0;
-};
-
-
-int second(){
+void dayByLetter(void) {
     char dayPart = '\0';
-    printf("Enter a day of the week (M, T, W, R, F, S, U): ");
-    scanf(" %c", &dayPart);
 
-    switch(dayPart){
+    printf("Enter a day of the week (M, T, W, R, F, S, U): ");
+    scanf(" %c", &dayPart);      // leading space skips leftover newline
+    dayPart = toupper(dayPart);  // accept lowercase too
+
+    switch (dayPart) {
         case 'M':
             printf("It is Monday\n");
             break;
@@ -77,7 +81,11 @@ int second(){
             break;
         default:
             printf("Please enter a correct value from: (M, T, W, R, F, S, U)\n");
-    };
+    }
+}
 
+int main(void) {
+    dayByNumber();
+    dayByLetter();
     return 0;
-};
+}
