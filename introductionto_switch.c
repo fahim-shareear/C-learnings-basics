@@ -9,6 +9,8 @@ int main(){
         Thus making it easy to write conditional statements.
 
         But switch works far better with int numbers or data than any other data. So it has it's use cases.
+
+        Switch can work with letter too:
     */
 
     int dayOfWeek = 0;
@@ -43,4 +45,39 @@ int main(){
 
 
     return 0;
-}
+};
+
+
+int second(){
+    char dayPart = '\0';
+    printf("Enter a day of the week (M, T, W, R, F, S, U): ");
+    scanf(" %c", &dayPart);
+
+    switch(dayPart){
+        case 'M':
+            printf("It is Monday\n");
+            break;
+        case 'T':
+            printf("It is Tuesday\n");
+            break;
+        case 'W':
+            printf("It is Wednesday\n");
+            break;
+        case 'R':
+            printf("It is Thursday\n");
+            break;
+        case 'F':
+            printf("It is Friday\n");
+            break;
+        case 'S':
+            printf("It is Saturday\n");
+            break;
+        case 'U':
+            printf("It is Sunday\n");
+            break;
+        default:
+            printf("Please enter a correct value from: (M, T, W, R, F, S, U)\n");
+    };
+
+    return 0;
+};
