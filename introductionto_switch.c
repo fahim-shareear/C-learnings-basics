@@ -12,7 +12,7 @@ int main(){
     */
 
     int dayOfWeek = 0;
-    printf("Please a day of week number: ");
+    printf("Please Enter a day of week number: ");
     scanf("%d", &dayOfWeek);
 
     switch(dayOfWeek){
