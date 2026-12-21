@@ -1,9 +1,6 @@
 #include <stdio.h>
 
-
 int main(){
-    //CALCULATOR PROGRAM:
-
     char operator = '\0';
     double num1 = 0.0f;
     double num2 = 0.0f;
@@ -12,12 +9,12 @@ int main(){
     printf("Enter the first number: ");
     scanf("%lf", &num1);
 
-    printf("Enter the operator: (+ - * /) ");
+    printf("Enter the operator (+, - *, /): ");
     scanf(" %c", &operator);
 
     printf("Enter the second number: ");
     scanf("%lf", &num2);
-    
+
     switch(operator){
         case '+':
             result = num1 + num2;
@@ -30,19 +27,16 @@ int main(){
             break;
         case '/':
                 if(num2 == 0){
-                    printf("You can't divide by zero.\n");
+                    printf("It can't be divided by 0\n");
                 }else{
                     result = num1 / num2;
                 }
                 break;
         default:
-            printf("Invalid operator\n");
-        
+                printf("Please enter a valid number.\n");
     }
 
-    printf("Result: %.4lf\n", result);
-
-
+    printf("Result: %.2lf\n", result);
 
     return 0;
 }
