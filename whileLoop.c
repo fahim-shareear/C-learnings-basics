@@ -8,6 +8,10 @@ bool againWhile(void);
 bool doWhileLoops(void);
 
 int main(){
+    //while loop = Continue some code WHILE the condition remains true,
+    //             Conditions ust be true for us to enter while loop.
+
+
     int number = 0;
 
     while(number <= 0){
