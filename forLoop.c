@@ -1,22 +1,38 @@
 #include <stdio.h>
-#include <unistd.h> //Lunux/Mac
-// #include <windows.h>// For windows
+#include <unistd.h> //for linux/mac
+// #include <windows.h> //For windows
+
+
+void countdown(int start);
+
+// void sleep_ms(int ms){
+//     usleep(ms * 1000);
+// } //converting the unistd.h to usleep of miliseconds.
 
 
 int main(){
-    //for loop = Repeat some code a limite number of times
-    //           for(Initialization; Condition; Update).
-    //For Loop is better for something certain or limited amounts of times.
+    //for loop = repeating some code a limited number of times.
+    //           for(Initialization,; Condition; Update);
+    //For loop is better for a certain number of things or a limited number of things.
 
     for(int i = 10; i >= 0; i--){
-        // sleep(1); //for linux and Mac it is needed to be in seconds rather than like windows in miliseconds.
-        //for windows it is Sleep();
         printf("%d\n", i);
-        sleep(1);
+        sleep(1); //for liux or mac sleep function is written with seconds rather than windows it is written in miliseconds.
     }
 
-    printf("Happy New Year\n");
+    printf("\nHappy New Year\n\n");
+
+    countdown(5);
+
+    printf("You are a sucker!!\n");
 
     return 0;
 }
 
+
+void countdown(int start){
+    for(int i = start; i >= 0; i--){
+        printf("%d\n", i);
+        sleep(1);
+    }
+}
