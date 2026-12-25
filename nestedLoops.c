@@ -1,48 +1,59 @@
 #include <stdio.h>
+#include <unistd.h>
 
-
-void multiplication(void);
+void multiplicationTable(void);
 void symbolTable(void);
+
 
 int main(){
 
-multiplication();
-symbolTable();
+    multiplicationTable();
+    symbolTable();
 
     return 0;
 }
 
+void multiplicationTable(void){
+    int multirow = 0;
+    int multiColumn = 0;
 
-void multiplication(void){
-    for(int i = 1; i <= 10; i++){
-        for(int j = 1; j <= 10; j++){
-            printf("%4d", i * j);
+    printf("Enter the number of rows: ");
+    scanf("%d", &multirow);
+
+    printf("Enter the multi-column number: ");
+    scanf("%d", &multiColumn);
+
+    for(int i = 0; i <= multirow; i++){
+        for(int j = 0; j <= multiColumn; j++){
+            printf("%3d", i +j);
         }
 
+        sleep(1);
         printf("\n");
     }
 }
 
 
 void symbolTable(void){
-    int rows = 0;
-    int columns = 0;
     char symbol = '\0';
+    int rows = 0;
+    int column = 0;
 
-    printf("Enter the number of Rows: ");
+    printf("Enter the number of rows: ");
     scanf("%d", &rows);
 
-    printf("Enter the number of Columns: ");
-    scanf("%d", &columns);
+    printf("Enter the number of columns: ");
+    scanf("%d", &column);
 
-    printf("Enter the Symbol you want: ");
+    printf("Enter the symbol You want to make table of: ");
     scanf(" %c", &symbol);
 
     for(int i = 0; i <= rows; i++){
-        for(int j = 0; j <= columns; j++){
+        for(int j = 0; j <= column; j++){
             printf("%3c", symbol);
         }
 
         printf("\n");
+        sleep(1);
     }
 }
