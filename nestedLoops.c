@@ -7,8 +7,8 @@
     #define SLEEP_SECONDS(s) sleep(s)
 #endif
 
-
-
+void breakLoop(void);
+void multiplySymbol(void);
 
 void symbolLoops(void){
     int rows = 0;
@@ -60,6 +60,70 @@ int main(){
 
     symbolLoops();
     multiplicationLoop();
+    breakLoop();
+    multiplySymbol();
 
     return 0;
+}
+
+void breakLoop(void){
+    int rows = 0;
+    int columns = 0;
+    char symbols = '\0';
+
+    printf("Please enter the number of rows: ");
+    scanf("%d", &rows);
+
+    printf("Please enter the number of columns: ");
+    scanf("%d", &columns);
+
+    printf("Please an symbol to use: ");
+    scanf(" %c", &symbols);
+
+
+    for(int i = 0; i < rows; i++){
+        for(int j = 0; j < columns; j++){
+            if(j > i){
+                break;
+            }
+            SLEEP_SECONDS(1);
+            printf("%c", symbols);
+        }
+
+        printf("\n");
+    }
+}
+
+void multiplySymbol(void){
+    int rows = 0;
+    int columns = 0;
+    char symbols = '\0';
+
+    printf("Please enter the number of rows: ");
+    scanf("%d", &rows);
+
+    printf("Please enter the number of columns: ");
+    scanf("%d", &columns);
+
+    printf("Please enter an symbol to use: ");
+    scanf(" %c", &symbols);
+
+    for(int i = 0; i <rows; i++){
+        for(int j = 0; j < columns; j++){
+            if(j > i){
+                int rowResults = rows * columns;
+                if(rowResults > columns){
+                    for(int k = 0; k < rowResults; k++){
+                        int g = k * j;
+                        printf("%c, %d", symbols, g);
+                    }
+                }
+            }
+
+            SLEEP_SECONDS(1);
+            printf("%c", symbols);
+        }
+
+        printf("\n");
+    }
 }
