@@ -2,6 +2,9 @@
 #include <stdlib.h>
 #include <time.h>
 
+
+void newfunction(void);
+
 int main(){
     //PSEUDO-RANDOM NUMBERS = Appear random but are determinded by a mathematcal formula that uses a seed value to generate a predictable sequence of numbers. 
     //advanced: Mersenne Twister or /dev/random.
@@ -19,17 +22,27 @@ int main(){
 
     srand(time(NULL)); //--> this will generate a sequence of random numbers based on the present time.
 
-    printf("%d\n", rand());
+    printf("Normal random number: %d\n", rand());
 
     //to get the maximum value of a random number we can call in the RAND_MAX constant to generate the maximum random number. Again it will differ based on the compiler and OS.
 
-    printf("%d\n", RAND_MAX);
+    printf("Maximul random numbers limit: %d\n", RAND_MAX);
     //for me in this OS WHICH IS UBUNTU 26.04LTS the max rand number is: 2147483647.
 
 
     int randomNum = (rand() % 2 ) + 1;
     printf("%d\n", randomNum);
 
+    newfunction();
 
     return 0;
+}
+
+
+void newfunction(void){
+    int num1 = 1;
+    int num2 = 100;
+
+    int randomNum = (rand() % (num2 - num1 + 1)) + num1;
+    printf("New funtion: %d\n", randomNum);
 }
