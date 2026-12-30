@@ -1,3 +1,3 @@
-or(int i = 1; i < 10; i++){
-        printf("%d ", i);
-    }
+r(int i = 0; i < 5; i++){
+    //     printf("%d\n", numbers[i]);
+    // }
