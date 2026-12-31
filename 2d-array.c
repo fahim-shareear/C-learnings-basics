@@ -1,5 +1,8 @@
 #include <stdio.h>
 
+void newGrid(void);
+void numpad(void);
+
 int main(){
     /*
     2D ARRAY = an "array of arrays": each element is itself an array.
@@ -48,5 +51,45 @@ int main(){
         printf("\n");
     }
 
+    printf("\n");
+
+    newGrid();
+    printf("\n");
+    numpad();
+
     return 0;
+}
+
+
+void newGrid(void){
+    int grid[][5] = {{1, 2, 3}, 
+                     {4, 5, 6},
+                     {7, 8, 9},
+                     {10, 11, 12}};
+
+
+    for(int i = 0; i < 4; i++){
+        for(int j = 0; j < 3; j++){
+            printf("%d ", grid[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+void numpad(void){
+    char number[][3] = {{'1', '2', '3'}, 
+                        {'4', '5', '6'}, 
+                        {'7', '8', '9'}, 
+                        {'*', '0', '#'}};
+
+    int rows = sizeof(number) / sizeof(number[0]);
+    int columns = sizeof(number[0]) / sizeof(number[0][0]);
+
+    for(int i = 0; i < rows; i++){
+        for(int j = 0; j < columns; j++){
+            printf("%c ", number[i][j]);
+        }
+
+        printf("\n");
+    }
 }
