@@ -62,7 +62,7 @@ int main(){
 
 
 void newGrid(void){
-    int grid[][5] = {{1, 2, 3}, 
+    int grid[][5] = {{1, 2, 3},
                      {4, 5, 6},
                      {7, 8, 9},
                      {10, 11, 12}};
@@ -77,9 +77,9 @@ void newGrid(void){
 }
 
 void numpad(void){
-    char number[][3] = {{'1', '2', '3'}, 
-                        {'4', '5', '6'}, 
-                        {'7', '8', '9'}, 
+    char number[][3] = {{'1', '2', '3'},
+                        {'4', '5', '6'},
+                        {'7', '8', '9'},
                         {'*', '0', '#'}};
 
     int rows = sizeof(number) / sizeof(number[0]);
